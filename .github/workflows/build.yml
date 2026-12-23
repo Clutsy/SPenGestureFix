@@ -1,5 +1,5 @@
-- name: Install SDK packages
- run: |
+name: Install SDK packages
+run: |
       CMDLINE_BIN=$(dirname "$(find "$ANDROID_HOME" -name sdkmanager -type f -print -quit)")
       echo "sdkmanager at $CMDLINE_BIN"
       export PATH="$CMDLINE_BIN:$ANDROID_HOME/platform-tools:$PATH"
