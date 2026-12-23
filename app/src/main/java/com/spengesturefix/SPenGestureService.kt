@@ -221,10 +221,16 @@ class SPenGestureService : Service() {
 
     private fun startPresenceReader() {
         if (presenceReader?.isRunning == true) return
-        val presencePath = EventDeviceFinder.findDevicePath(PRESENCE_DEVICE_NAME)
+        val dedicatedPath = EventDeviceFinder.findDevicePath(PRESENCE_DEVICE_NAME)
+        val presencePath = dedicatedPath
+            ?: EventDeviceFinder.findPenSwitchDevicePath()
+            ?: EventDeviceFinder.findDevicePath(DIGITIZER_DEVICE_NAME)
         if (presencePath == null) {
             Log.w(TAG, "Presence switch $PRESENCE_DEVICE_NAME not found; continuing digitizer-only")
             return
+        }
+        if (dedicatedPath == null) {
+            Log.i(TAG, "Presence switch $PRESENCE_DEVICE_NAME not found; reading switch from $presencePath")
         }
 
         EventDeviceFinder.readSwitchState(PRESENCE_DEVICE_NAME)?.let { rawState ->

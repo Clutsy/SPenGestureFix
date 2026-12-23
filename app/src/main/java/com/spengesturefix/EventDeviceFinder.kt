@@ -20,6 +20,7 @@ object EventDeviceFinder {
     // /proc/bus/input/devices uses: N: Name="sec_e-pen"
     private val NAME = Regex("Name=\"([^\"]+)\"")
     private val GETEVENT_NAME = Regex("^\\s*name:\\s*\"([^\"]+)\"\\s*$")
+    private val SW_LINE = Regex("^\\s*SW\\s*\\(\\d+\\)\\s*:\\s*(.+)$")
     private val AXIS = Regex("(ABS_[A-Z0-9_]+).*?min\\s+(-?\\d+),\\s*max\\s+(-?\\d+)")
 
     fun findDevicePath(deviceName: String): String? {
@@ -119,7 +120,35 @@ object EventDeviceFinder {
         }
         return InputDeviceCapabilities(xMin, xMax, yMin, yMax, pressureMin, pressureMax)
     }
+        /**
+     * Finds the input device that carries the pen-slot switch. Some ROMs give
+     * the switch its own device (`w1`); the Galaxy Note 20 (c1s) exposes
+     * SW_PEN_INSERTED on the digitizer node (`sec_e-pen`) instead.
+     */
+    fun findPenSwitchDevicePath(): String? =
+        runRoot("getevent -lp")?.let { findPenSwitchDevicePathFromGetevent(it) }
 
+    fun findPenSwitchDevicePathFromGetevent(output: String): String? {
+        var currentPath: String? = null
+        var currentHasSwitch = false
+
+        fun matches(): Boolean = currentHasSwitch
+
+        for (rawLine in output.lineSequence()) {
+            val line = rawLine.trimEnd('\r')
+            if (line.startsWith("add device ")) {
+                if (currentPath != null && matches()) return currentPath
+                currentPath = EVENT_PATH.find(line)?.value
+                currentHasSwitch = false
+                continue
+            }
+            if (!currentHasSwitch) {
+                val items = SW_LINE.find(line)?.groupValues?.getOrNull(1) ?: continue
+                if (items.contains("SW_PEN", ignoreCase = true)) currentHasSwitch = true
+            }
+        }
+        return currentPath?.takeIf { matches() }
+    }
     private fun isSafeName(value: String): Boolean =
         value.isNotBlank() && value.matches(Regex("[A-Za-z0-9_. -]+"))
 
