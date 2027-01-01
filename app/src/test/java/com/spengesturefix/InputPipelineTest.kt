@@ -141,6 +141,31 @@ class InputPipelineTest {
     }
 
     @Test
+    fun idleFallbackNeverOverridesASwitchThatHasSpoken() {
+        // Switchless ROM: the 5s idle rule is the only presence source.
+        assertEquals(
+            true,
+            SPenGestureService.shouldInferInsertedFromIdle(600_000L, 1_000L, PenPresenceState.UNKNOWN)
+        )
+        // Same clock, not idle yet: never infer.
+        assertEquals(
+            false,
+            SPenGestureService.shouldInferInsertedFromIdle(6_000L, 5_500L, PenPresenceState.UNKNOWN)
+        )
+        // The Note 20 case: the switch just reported REMOVED, the reader had
+        // been parked and lastInputAt is minutes old. The idle rule must not
+        // undo the extraction one watchdog tick later.
+        assertEquals(
+            false,
+            SPenGestureService.shouldInferInsertedFromIdle(600_000L, 1_000L, PenPresenceState.REMOVED)
+        )
+        assertEquals(
+            false,
+            SPenGestureService.shouldInferInsertedFromIdle(600_000L, 1_000L, PenPresenceState.INSERTED)
+        )
+    }
+
+    @Test
     fun presenceEventsComeOnlyFromTheSlotSwitch() {
         // Real switch events (all spellings seen in the wild).
         assertEquals(true, SPenGestureService.isPresenceEvent("EV_SW", "SW_001A"))
