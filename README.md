@@ -44,7 +44,7 @@ A focused, local-first Android utility for rooted phones with a compatible S Pen
 Many phone Wacom drivers are exposed as Linux input devices rather than as reliable USB HID pen gadgets. The Android service therefore reads `getevent -l` through a root shell:
 
 - `sec_e-pen` carries absolute X/Y, pressure, hover, tip, and side-button events.
-- `w1` reports physical S Pen insertion/removal through a device-specific switch code.
+- `w1` reports physical S Pen insertion/removal through a device-specific switch code. When no `w1` device exists (for example Galaxy Note 20 `c1s` on LineageOS), the service scans `getevent -lp` for the device exposing `SW_PEN_INSERTED` and falls back to the `sec_e-pen` digitizer node.
 - Each device has its own `EPenInputReader` process. Stopping one reader never kills another process.
 - Tablet Mode owns `sec_e-pen` exclusively. The normal gesture reader is stopped before tablet capture starts and restarted after the Activity exits, so two readers never compete for the same kernel stream.
 - Device discovery uses `/proc/bus/input/devices` when available and falls back to `getevent -lp`; some ROMs deny the proc file even to root.
@@ -61,6 +61,13 @@ The previous implementation used `pkill -f 'getevent -l'` when the pen was inser
 The current architecture uses `exec getevent` per reader, idempotent process ownership, background parsing, main-thread-only overlay operations, and a continuously available normal digitizer reader. Tablet Mode explicitly pauses that reader before taking ownership of the device.
 
 ## Release notes
+
+### 2.2 — Galaxy Note 20 support, automated releases
+
+- **Galaxy Note 20 (c1s) on LineageOS now reads the pen-slot switch.** Some ROMs expose `SW_PEN_INSERTED` on the digitizer node (`sec_e-pen`) instead of a dedicated `w1` device. When `w1` is missing, the service scans `getevent -lp` for the device that carries the pen switch and falls back to the digitizer node, so insertion and removal are detected on the Note 20. Community contribution from KrotoMax (PR #4).
+- **Regression tests for the pen-switch discovery parser:** a Note 20-style digitizer node with `SW_PEN_INSERTED` is selected, and no device is returned when no node reports the switch.
+- **Android version aligned with the release line:** `versionName` is now `2.2` (`versionCode` 4), matching the `V2.2` tag.
+- **Automated releases:** a GitHub Actions workflow runs the JVM and Python checks, builds `SPGF.apk` on every version tag, and publishes the GitHub Release with `SPGF.apk`, `SPGF_Wacom.py`, and `SPGF_WacomGUI.exe` using the matching section of these release notes. A second workflow triggers the Vercel deploy hook when the site changes (optional `VERCEL_DEPLOY_HOOK` repository secret).
 
 ### 2.1 — refined desktop panel, credits in the app
 
@@ -135,13 +142,13 @@ The current architecture uses `exec getevent` per reader, idempotent process own
 
 ## Hardware compatibility
 
-The only hardware tested end to end is the Samsung Galaxy Note 3 SM-N9005 on the connected rooted ROM used by this repository. Compatibility with another device is not implied by the presence of an S Pen alone.
+The hardware tested end to end by the maintainer is the Samsung Galaxy Note 3 SM-N9005 on the connected rooted ROM used by this repository. Since version 2.2, the **Samsung Galaxy Note 20 (c1s) on LineageOS** is also supported: it has no dedicated `w1` device, so the pen-slot switch is read from the digitizer node (`sec_e-pen`) that reports `SW_PEN_INSERTED` (community fix from PR #4). Compatibility with another device is not implied by the presence of an S Pen alone.
 
-Potential, unverified targets include Galaxy Note 4/5 devices, Galaxy Note 8/9/10 devices, Galaxy Tab models with a Wacom digitizer, and other rooted Android hardware that exposes a compatible Linux input node with `ABS_X`, `ABS_Y`, pressure, `BTN_TOUCH`, and `BTN_STYLUS`. Each target needs its own device-name, axis-range, switch-polarity, kernel-permission, and orientation validation.
+Potential, unverified targets include Galaxy Note 4/Edge/5/7 devices, Galaxy Note 8/9/10 devices, Galaxy Tab models with a Wacom digitizer, and other rooted Android hardware that exposes a compatible Linux input node with `ABS_X`, `ABS_Y`, pressure, `BTN_TOUCH`, and `BTN_STYLUS`. Each target needs its own device-name, axis-range, switch-polarity, kernel-permission, and orientation validation.
 
 ## Requirements
 
-- Samsung Galaxy Note 3 SM-N9005 for the tested configuration, or a compatible Wacom kernel device for experimental use.
+- Samsung Galaxy Note 3 SM-N9005 or Galaxy Note 20 (c1s) on LineageOS for the tested configurations, or a compatible Wacom kernel device for experimental use.
 - Root access through Magisk, SuperSU, or an equivalent `su` implementation.
 - AOSP/LineageOS or another ROM exposing the input devices.
 - Android SDK with the project compile SDK installed.
@@ -180,6 +187,12 @@ dist\SPGF_WacomGUI.exe --doctor
 ```
 
 The spec produces a single portable exe: copy `dist\SPGF_WacomGUI.exe` anywhere (it writes `SPGF_WacomGUI.json` beside itself). `SPGF_Wacom.py` is only needed next to the exe if you want the **Classic console** button to open the terminal client.
+
+### Publishing a release
+
+Releases are automated with GitHub Actions. Push a version tag (for example `V2.2`) or run the **Release** workflow manually with a tag and an optional title. The workflow runs the JVM and Python checks, builds `SPGF.apk`, and creates or updates the GitHub Release with `SPGF.apk`, `SPGF_Wacom.py`, and `SPGF_WacomGUI.exe`. The release body comes from the matching section under **Release notes** above, so add the section before tagging.
+
+Pushing changes under `site/` or `vercel.json` to `main` runs the **Deploy site** workflow, which calls the Vercel deploy hook when the `VERCEL_DEPLOY_HOOK` repository secret is set (Vercel's Git integration also deploys on push).
 
 ## First launch
 
@@ -281,10 +294,12 @@ Custom root commands are intentionally powerful. Only assign commands you unders
 - `scripts/fetch_device_photos.py`: builds `scripts/gui_assets` (device cards, hero renders, `photo_credits.json`) from Wikimedia Commons.
 - `scripts/gui_assets/logo.png`: the app artwork; `--write-icon` turns it into `app.ico`/`app.png`.
 - `docs/TRANSLATION.md`: documentation and localization workflow.
+- `.github/workflows/release.yml`: builds and publishes tagged releases.
+- `.github/workflows/deploy-site.yml`: triggers the Vercel deploy hook when the site changes.
 
 ## Testing
 
-The repository includes JVM tests for input parsing, presence decoding, the five-second idle rule, coordinate normalization, and pressure curves. The Python parser and locale checks are hardware-free:
+The repository includes JVM tests for input parsing, pen-switch discovery, presence decoding, the five-second idle rule, coordinate normalization, and pressure curves. The Python parser and locale checks are hardware-free:
 
 ```bash
 gradle :app:testDebugUnitTest

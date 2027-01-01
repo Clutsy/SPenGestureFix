@@ -1,0 +1,116 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+      - 'V*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag, for example V2.2'
+        required: true
+        type: string
+      name:
+        description: 'Release title (defaults to "SPGF <tag>")'
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+      INPUT_TITLE: ${{ github.event_name == 'workflow_dispatch' && inputs.name || '' }}
+
+    steps:
+      - name: Check tag format
+        run: |
+          case "$TAG" in
+            v*|V*) ;;
+            *)
+              echo "::error::Tag '$TAG' must start with V (for example V2.2)"
+              exit 1
+              ;;
+          esac
+
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK packages
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-36" "build-tools;36.1.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.13'
+
+      - name: Run Python checks
+        run: |
+          python3 scripts/test_i18n.py
+          python3 scripts/test_spen_mouse_emulator.py
+
+      - name: Run JVM tests and build APK
+        run: gradle :app:testDebugUnitTest :app:assembleDebug --stacktrace --no-daemon
+
+      - name: Verify APK output
+        run: |
+          ls -la app/build/outputs/apk/debug/
+          test -f app/build/outputs/apk/debug/SPGF.apk
+
+      - name: Build release notes from README
+        run: |
+          python3 - "$TAG" > release-notes.md <<'PY'
+          import pathlib, re, sys
+
+          tag = sys.argv[1]
+          version = tag.lstrip('vV')
+          readme = pathlib.Path('README.md').read_text(encoding='utf-8')
+          match = re.search(
+              r'^### ' + re.escape(version) + r'\b.*?(?=^### |^## |\Z)',
+              readme,
+              re.M | re.S,
+          )
+          if match:
+              lines = match.group(0).strip().splitlines()
+              print('\n'.join(lines[1:]).strip())
+          else:
+              print(f'SPGF {tag}')
+          PY
+          cat release-notes.md
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITLE="${INPUT_TITLE:-SPGF $TAG}"
+          ASSETS=(
+            "app/build/outputs/apk/debug/SPGF.apk"
+            "scripts/SPGF_Wacom.py"
+            "dist/SPGF_WacomGUI.exe"
+          )
+          for asset in "${ASSETS[@]}"; do
+            test -f "$asset" || { echo "::error::Missing release asset: $asset"; exit 1; }
+          done
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release edit "$TAG" --title "$TITLE" --notes-file release-notes.md
+            gh release upload "$TAG" --clobber "${ASSETS[@]}"
+          elif git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+            gh release create "$TAG" --title "$TITLE" --notes-file release-notes.md "${ASSETS[@]}"
+          else
+            gh release create "$TAG" --target "$GITHUB_SHA" --title "$TITLE" --notes-file release-notes.md "${ASSETS[@]}"
+          fi

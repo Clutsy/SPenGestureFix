@@ -170,6 +170,36 @@ class InputPipelineTest {
     }
 
     @Test
+    fun findsPenSwitchOnDigitizerNodeForNote20() {
+        // Galaxy Note 20 (c1s) on LineageOS: there is no dedicated w1 device,
+        // and SW_PEN_INSERTED is exposed on the sec_e-pen digitizer node.
+        val getevent = """
+            add device 1: /dev/input/event4
+              name:     "gpio-keys"
+              events:
+                KEY (0001): KEY_VOLUMEUP
+            add device 2: /dev/input/event3
+              name:     "sec_e-pen"
+              events:
+                ABS (0003): ABS_X
+                SW  (0005): SW_PEN_INSERTED
+        """.trimIndent()
+        assertEquals("/dev/input/event3", EventDeviceFinder.findPenSwitchDevicePathFromGetevent(getevent))
+        assertNull(EventDeviceFinder.findDevicePathFromGetevent(getevent, "w1"))
+    }
+
+    @Test
+    fun returnsNullWhenNoDeviceReportsPenSwitch() {
+        val getevent = """
+            add device 1: /dev/input/event3
+              name:     "sec_e-pen"
+              events:
+                ABS (0003): ABS_X
+        """.trimIndent()
+        assertNull(EventDeviceFinder.findPenSwitchDevicePathFromGetevent(getevent))
+    }
+
+    @Test
     fun pressureClampHonoursDeadZone() {
         assertEquals(0f, PressureCurve.applyWithClamp(.1f, PressureCurveType.LINEAR, .2f, .9f, null), .0001f)
         assertEquals(1f, PressureCurve.applyWithClamp(1f, PressureCurveType.LINEAR, .2f, .9f, null), .0001f)

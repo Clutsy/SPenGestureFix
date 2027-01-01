@@ -58,7 +58,7 @@
     <div class="container hero-grid">
       <div class="hero-copy reveal visible">
         <div class="hero-badges">
-          <span class="pill pill-grad">v2.1</span>
+          <span class="pill pill-grad">v2.2</span>
           <span class="pill">MIT · open source</span>
           <span class="pill">Root required</span>
           <span class="pill">100% local</span>
@@ -218,7 +218,7 @@
           <div class="tl-marker"><span>1</span></div>
           <div class="tl-body">
             <h3>Kernel devices</h3>
-            <p><code>sec_e-pen</code> carries absolute X/Y, pressure, hover, tip and barrel-button events. The separate <code>w1</code> node reports physical S Pen insertion/removal through a device-specific switch code.</p>
+            <p><code>sec_e-pen</code> carries absolute X/Y, pressure, hover, tip and barrel-button events. The separate <code>w1</code> node reports physical S Pen insertion/removal through a device-specific switch code; when a ROM has no <code>w1</code> device (Galaxy Note 20 on LineageOS), the switch is read from the digitizer node itself.</p>
           </div>
         </li>
         <li class="tl-step reveal">
@@ -258,7 +258,7 @@
         </article>
         <article class="card detail-card reveal">
           <h4><span class="dot dot-cyan"></span>Discovery fallbacks</h4>
-          <p>Devices are found via <code>/proc/bus/input/devices</code>, falling back to <code>getevent -lp</code> because some ROMs deny the proc file even to root. Initial slot state can come from driver nodes like <code>epen_connection</code> (<code>OK</code>/<code>NG</code>).</p>
+          <p>Devices are found via <code>/proc/bus/input/devices</code>, falling back to <code>getevent -lp</code> because some ROMs deny the proc file even to root. When no <code>w1</code> switch exists, discovery scans <code>getevent -lp</code> for the node exposing <code>SW_PEN_INSERTED</code> and uses the <code>sec_e-pen</code> digitizer node instead. Initial slot state can come from driver nodes like <code>epen_connection</code> (<code>OK</code>/<code>NG</code>).</p>
         </article>
         <article class="card detail-card reveal">
           <h4><span class="dot dot-pink"></span>Clean overlay scope</h4>
@@ -429,6 +429,13 @@ SPGF_WacomGUI.exe</code></pre>
 
       <ol class="timeline changelog-list">
         <li class="tl-step reveal">
+          <div class="tl-marker"><span>2.2</span></div>
+          <div class="tl-body">
+            <h3>Galaxy Note 20 support &amp; automated releases</h3>
+            <p>On ROMs without a dedicated <code>w1</code> device (Galaxy Note 20 c1s on LineageOS), the pen-slot switch is now read from the digitizer node that reports <code>SW_PEN_INSERTED</code> — community fix from PR&nbsp;#4. GitHub Actions now runs the tests, builds <code>SPGF.apk</code> on every version tag and publishes the release with the APK, the Windows panel and the PC script; the site refreshes from the same pipeline.</p>
+          </div>
+        </li>
+        <li class="tl-step reveal">
           <div class="tl-marker"><span>2.1</span></div>
           <div class="tl-body">
             <h3>Desktop panel polish · MIT</h3>
@@ -548,7 +555,7 @@ SPGF_WacomGUI.exe</code></pre>
         <article class="card req-card reveal">
           <h3>Requirements</h3>
           <ul class="checklist">
-            <li><b>Samsung Galaxy Note 3 SM-N9005</b> for the tested configuration, or a compatible Wacom kernel device for experimental use</li>
+            <li><b>Samsung Galaxy Note 3 SM-N9005</b> or <b>Galaxy Note 20 (c1s) on LineageOS</b> for the tested configurations, or a compatible Wacom kernel device for experimental use</li>
             <li>Root access via <b>Magisk, SuperSU</b> or an equivalent <code>su</code></li>
             <li>An <b>AOSP/LineageOS-based ROM</b> that exposes the input devices</li>
             <li><b>Display over other apps</b> permission for the wheel</li>
@@ -597,13 +604,14 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk</code></pre>
         <article class="card compat-card tested reveal">
           <h3><span class="badge badge-ok">Tested end-to-end</span></h3>
           <p class="device-name">Samsung Galaxy Note 3 <span>SM-N9005</span></p>
-          <p>The only hardware validated on the connected rooted ROM used by this repository. Everything — presence switch, digitizer axes, Wacom Mode, the wheel — is tuned against this device.</p>
+          <p>Validated on the connected rooted ROM used by this repository. Everything — presence switch, digitizer axes, Wacom Mode, the wheel — is tuned against this device.</p>
+          <p>Since v2.2 the <b>Samsung Galaxy Note 20 (c1s) on LineageOS</b> is also supported: with no dedicated <code>w1</code> device, the pen switch is read from the digitizer node via <code>SW_PEN_INSERTED</code> (community contribution, PR&nbsp;#4).</p>
         </article>
         <article class="card compat-card reveal">
           <h3><span class="badge badge-warn">Potential · unverified</span></h3>
           <ul class="checklist">
             <li>Galaxy Note 4 / Edge / 5 / 7</li>
-            <li>Galaxy Note 8 / 9 / 10 / 20</li>
+            <li>Galaxy Note 8 / 9 / 10</li>
             <li>Galaxy Tab models with a Wacom digitizer</li>
             <li>Any rooted Android hardware exposing a Linux input node with <code>ABS_X</code>, <code>ABS_Y</code>, pressure, <code>BTN_TOUCH</code> and <code>BTN_STYLUS</code></li>
           </ul>
@@ -736,6 +744,22 @@ python scripts\test_spen_mouse_emulator.py</code></pre>
 
       <h3 class="dl-sub reveal">Release history</h3>
       <div id="release-list" class="release-list reveal" aria-live="polite">
+        <article class="release card">
+          <div class="release-head">
+            <span class="release-tag">V2.2</span>
+            <span class="release-name">Fourth Release</span>
+            <span class="release-date">Jan 1, 2027</span>
+          </div>
+          <p class="release-notes">Galaxy Note 20 (c1s) on LineageOS reads the pen-slot switch from the digitizer node when there is no w1 device. Automated GitHub Actions releases.</p>
+          <div class="release-assets">
+            <a class="asset-btn" href="https://github.com/Clutsy/SPenGestureFix/releases/download/V2.2/SPGF.apk" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>SPGF.apk
+            </a>
+            <a class="asset-btn" href="https://github.com/Clutsy/SPenGestureFix/releases/download/V2.2/SPGF_WacomGUI.exe" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>SPGF_WacomGUI.exe
+            </a>
+          </div>
+        </article>
         <article class="release card">
           <div class="release-head">
             <span class="release-tag">Build2</span>
