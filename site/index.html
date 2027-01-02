@@ -58,7 +58,7 @@
     <div class="container hero-grid">
       <div class="hero-copy reveal visible">
         <div class="hero-badges">
-          <span class="pill pill-grad">v2.3</span>
+          <span class="pill pill-grad">v2.4</span>
           <span class="pill">MIT · open source</span>
           <span class="pill">Root required</span>
           <span class="pill">100% local</span>
@@ -148,8 +148,13 @@
         <article class="card feature-card reveal">
           <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/></svg></div>
           <h3>Air Command wheel</h3>
-          <p>A configurable radial fan anchored lower-right like classic Note Air Command — up to seven slots in the classic skin, custom accent color, real color picker, open/close sounds, optional open-on-extraction.</p>
-          <p class="card-footnote">The <b>classic skin opens with the original 18-frame SpenCommand animation</b> — bitmaps extracted from Samsung's own APK, replayed at the authentic 20&nbsp;ms per frame (360&nbsp;ms), and reversed on close. The modern arc springs open with an overshoot ease instead.</p>
+          <p>A configurable radial fan anchored lower-right like classic Note Air Command — up to seven slots in the classic skin, custom accent color, real color picker, open/close sounds, optional open-on-extraction. The <b>classic skin is the default</b> and ships with 229 Air Command themes.</p>
+          <p class="card-footnote">The <b>classic skin opens with the original 18-frame SpenCommand animation</b> — bitmaps extracted from Samsung's own APK, replayed at the authentic 20&nbsp;ms per frame (360&nbsp;ms), and reversed on close. <b>Themed wheels reuse the same clockwise sweep</b>, starting from the theme's own hinge; the modern arc springs open with an overshoot ease instead.</p>
+        </article>
+        <article class="card feature-card reveal">
+          <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 0-5H12a2 2 0 0 1 0-4h4.5A4.5 4.5 0 0 0 21 7.5C21 5 17 3 12 3Z"/><circle cx="7.5" cy="12" r="1"/><circle cx="10" cy="8" r="1"/><circle cx="14.5" cy="8" r="1"/><circle cx="17" cy="11.5" r="1"/></svg></div>
+          <h3>229 Air Command themes</h3>
+          <p>A dedicated <b>Wheel themes</b> gallery with search, category chips and framed previews — Note 2 &amp; 3, Cut-Out, Note Series, Sibinn and Note 4 &amp; DN4 — embedded as deduplicated WebP artwork (about 3.8&nbsp;MB). Themes apply only to the classic wheel; picking one switches to classic automatically, and <code>Classic SpenCommand</code> restores the original frames.</p>
         </article>
         <article class="card feature-card reveal">
           <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></div>
@@ -174,7 +179,7 @@
         <article class="card feature-card reveal">
           <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10Z"/></svg></div>
           <h3>Modern UI · 17 languages</h3>
-          <p>Jetpack Compose + Material 3, localized into English, Italian, Spanish, French, German, Portuguese, Dutch, Polish, Turkish, Russian, Ukrainian, Chinese, Japanese, Korean, Arabic, Hindi and Indonesian.</p>
+          <p>The refreshed dashboard pairs a midnight-ink palette with grouped cards, a live status hero, animated page transitions and in-app back navigation. Jetpack Compose + Material 3, localized into English, Italian, Spanish, French, German, Portuguese, Dutch, Polish, Turkish, Russian, Ukrainian, Chinese, Japanese, Korean, Arabic, Hindi and Indonesian.</p>
         </article>
         <article class="card feature-card reveal">
           <div class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></svg></div>
@@ -429,6 +434,13 @@ SPGF_WacomGUI.exe</code></pre>
 
       <ol class="timeline changelog-list">
         <li class="tl-step reveal">
+          <div class="tl-marker"><span>2.4</span></div>
+          <div class="tl-body">
+            <h3>Air Command themes, legacy extraction, refreshed dashboard</h3>
+            <p>The classic wheel is now the default style and ships with <b>229 embedded Air Command themes</b> in a dedicated gallery (search, categories, original frames as the default tile). Themed wheels open with the same 18-frame clockwise sweep as the classic SpenCommand skin. The legacy activity-based extraction rule is back on switch-silent ROMs such as the Note 3, while the switch stays authoritative once it reports (Note 20 fix unchanged). The dashboard was redesigned with a midnight palette, grouped cards, a status hero and in-app back navigation.</p>
+          </div>
+        </li>
+        <li class="tl-step reveal">
           <div class="tl-marker"><span>2.3</span></div>
           <div class="tl-body">
             <h3>Pen-stay-out fix for Galaxy Note 20</h3>
@@ -505,21 +517,27 @@ SPGF_WacomGUI.exe</code></pre>
         </figure>
         <figure class="shot reveal">
           <div class="photo-slot" data-slot="gallery-2">
-            <img src="assets/shots/shot-2.png" alt="App dashboard: service active, digitizer reader online and section tiles" loading="lazy" width="720" height="1280">
+            <img src="assets/shots/v24-home.jpg" alt="SPGF home: live status card with pen state, service pill, Start and Stop, and section tiles with icons and descriptions" loading="lazy" width="720" height="1280">
           </div>
-          <figcaption>Command center — service live, pen state and quick tiles</figcaption>
+          <figcaption>Command center — live status, Start/Stop and described section tiles</figcaption>
         </figure>
         <figure class="shot reveal">
           <div class="photo-slot" data-slot="gallery-3">
-            <img src="assets/shots/shot-3.png" alt="Wheel settings with Modern and Classic styles, color picker and live preview arc" loading="lazy" width="720" height="1280">
+            <img src="assets/shots/v24-themes.jpg" alt="Wheel themes gallery: search field, category chips and a three-column grid of Air Command theme previews with Classic SpenCommand selected" loading="lazy" width="720" height="1280">
           </div>
-          <figcaption>Modern or classic, your accent color — with a live preview arc</figcaption>
+          <figcaption>Wheel themes — 229 Air Command themes with search and categories</figcaption>
         </figure>
         <figure class="shot reveal">
           <div class="photo-slot" data-slot="gallery-4">
-            <img src="assets/shots/shot-4.png" alt="Action picker sheet over the programmable button settings" loading="lazy" width="720" height="1280">
+            <img src="assets/shots/v24-wheel.jpg" alt="S Pen Wheel page with Modern and Classic style pills, Classic selected, and the accent color picker with preset swatches" loading="lazy" width="720" height="1280">
           </div>
-          <figcaption>Twelve actions, three gestures — tap a row to remap</figcaption>
+          <figcaption>Classic by default — style pills, accent picker and hex value</figcaption>
+        </figure>
+        <figure class="shot reveal">
+          <div class="photo-slot" data-slot="gallery-settings">
+            <img src="assets/shots/v24-settings.jpg" alt="Settings page with the language row and switches for AMOLED black, open on extraction and battery saver" loading="lazy" width="720" height="1280">
+          </div>
+          <figcaption>Settings — language, AMOLED black, auto-open and battery saver</figcaption>
         </figure>
         <figure class="shot landscape reveal">
           <div class="photo-slot" data-slot="gallery-5">
@@ -614,6 +632,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk</code></pre>
           <p>Validated on the connected rooted ROM used by this repository. Everything — presence switch, digitizer axes, Wacom Mode, the wheel — is tuned against this device.</p>
           <p>Since v2.2 the <b>Samsung Galaxy Note 20 (c1s) on LineageOS</b> is also supported: with no dedicated <code>w1</code> device, the pen switch is read from the digitizer node via <code>SW_PEN_INSERTED</code> (community contribution, PR&nbsp;#4).</p>
           <p>Since v2.3 the idle presence fallback no longer overrides the switch once it has reported, so a pull after the digitizer reader was parked keeps the pen detected as out and the wheel open (community contribution, PR&nbsp;#5).</p>
+          <p>Since v2.4 the classic wheel is the default style with 229 embedded Air Command themes, and the legacy extraction rule runs again on switch-silent ROMs like the Note 3 test device while switch-first devices keep the v2.3 rule.</p>
         </article>
         <article class="card compat-card reveal">
           <h3><span class="badge badge-warn">Potential · unverified</span></h3>
@@ -752,6 +771,25 @@ python scripts\test_spen_mouse_emulator.py</code></pre>
 
       <h3 class="dl-sub reveal">Release history</h3>
       <div id="release-list" class="release-list reveal" aria-live="polite">
+        <article class="release card">
+          <div class="release-head">
+            <span class="release-tag">V2.4</span>
+            <span class="release-name">Sixth Release</span>
+            <span class="release-date">Jan 2, 2027</span>
+          </div>
+          <p class="release-notes">229 Air Command themes for the classic wheel (now the default) with the same 18-frame clockwise sweep, legacy pen extraction restored on switch-silent ROMs while the Note 20 switch-first fix stays intact, a refreshed dashboard UI with in-app back navigation, and missing translations filled.</p>
+          <div class="release-assets">
+            <a class="asset-btn" href="https://github.com/Clutsy/SPenGestureFix/releases/download/V2.4/SPGF.apk" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>SPGF.apk
+            </a>
+            <a class="asset-btn" href="https://github.com/Clutsy/SPenGestureFix/releases/download/V2.4/SPGF_WacomGUI.exe" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>SPGF_WacomGUI.exe
+            </a>
+            <a class="asset-btn" href="https://github.com/Clutsy/SPenGestureFix/releases/download/V2.4/SPGF_Wacom.py" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>SPGF_Wacom.py
+            </a>
+          </div>
+        </article>
         <article class="release card">
           <div class="release-head">
             <span class="release-tag">V2.3</span>

@@ -3,14 +3,14 @@
 
 <table>
   <tr>
-    <td><img src="docs/screenshots/android_home_wheel.jpg" width="196" alt="Classic SpenCommand fan open on the home screen"></td>
-    <td><img src="docs/screenshots/android_dashboard.png" width="196" alt="App dashboard with the service live and pen state"></td>
-    <td><img src="docs/screenshots/android_wheel_settings.png" width="196" alt="Wheel settings with Modern and Classic styles and the color picker"></td>
-    <td><img src="docs/screenshots/android_button_settings.png" width="196" alt="Action picker over the programmable button settings"></td>
+    <td><img src="docs/screenshots/home.png" width="180" alt="SPGF home: live status card and described section tiles"></td>
+    <td><img src="docs/screenshots/themes.png" width="180" alt="Wheel themes gallery with search, categories and framed previews"></td>
+    <td><img src="docs/screenshots/wheel.png" width="180" alt="Wheel style and accent color, classic by default"></td>
+    <td><img src="docs/screenshots/settings.png" width="180" alt="Settings page with language and toggles"></td>
   </tr>
 </table>
 
-The classic Air Command skin opens with the original 18-frame SpenCommand animation — bitmaps extracted from Samsung's own APK, replayed at the authentic 20 ms per frame (360 ms) and reversed on close. The modern arc springs open with an overshoot ease.
+The classic Air Command skin opens with the original 18-frame SpenCommand animation — bitmaps extracted from Samsung's own APK, replayed at the authentic 20 ms per frame (360 ms) and reversed on close. Themed classic wheels reuse the same 18-frame clockwise sweep around the center button, and the modern arc springs open with an overshoot ease.
 
 ### The portable Windows panel
 
@@ -32,11 +32,11 @@ A focused, local-first Android utility for rooted phones with a compatible S Pen
 ## Product capabilities
 
 - **Programmable side button:** single click, double click, and long press can run independent actions.
-- **Air Command wheel:** a staggered two-ring fan anchored in the lower-right corner like classic Note Air Command. Alternating inner/outer slot radii give every target 30 degrees of separation, labels render inside each slot in the device language, and a dedicated close slot keeps every spoke a real, labeled target. Selection follows the Samsung original: press and drag across the fan with a haptic tick on each slot, release to launch. A soft radial backdrop keeps the wheel readable over any app without blocking touches outside the window. The **classic skin** renders Samsung's original `popup_gimp_1..18` bitmaps and replays the authentic opening animation — 18 frames at 20 ms (360 ms), reversed on close — while adapting to 4–7 slots on the original fan geometry; the modern arc opens with an overshoot ease instead.
+- **Air Command wheel:** a staggered two-ring fan anchored in the lower-right corner like classic Note Air Command. Alternating inner/outer slot radii give every target 30 degrees of separation, labels render inside each slot in the device language, and a dedicated close slot keeps every spoke a real, labeled target. Selection follows the Samsung original: press and drag across the fan with a haptic tick on each slot, release to launch. A soft radial backdrop keeps the wheel readable over any app without blocking touches outside the window. The **classic skin** renders Samsung's original `popup_gimp_1..18` bitmaps and replays the authentic opening animation — 18 frames at 20 ms (360 ms), reversed on close — while adapting to 4–7 slots on the original fan geometry; the modern arc opens with an overshoot ease instead. The classic style is the default, and it ships with **229 embedded Air Command themes** — browsable in a dedicated gallery with search and category chips — that open with the same clockwise fan sweep around the center button. Themes apply to the classic wheel only; picking one from the modern style switches to classic right away.
 - **Quick Notes:** offline notes with editing, search, copy, sharing, character counting, phone-number dialing, and Maps lookup.
 - **Screen tools:** annotate a screenshot or crop a rectangular region with coordinate-correct bitmap mapping.
 - **Wacom Tablet Mode:** pressure curves, monitor-matched orientation, physical display resolution detection with a landscape-first default, a manual monitor override, haptics, smoothing, configurable right/middle/eraser/disabled pen-button behavior, a normalized TCP stream for a PC client, live session stats (frames sent), and an optional reverse PC-screen preview channel so the phone shows the Windows desktop while drawing.
-- **Modern UI:** Jetpack Compose and Material 3 with a true AMOLED black mode, accent-tinted dashboard cards, and localization in 17 languages: English, Italian, Spanish, French, German, Portuguese, Dutch, Polish, Turkish, Russian, Ukrainian, Simplified Chinese, Japanese, Korean, Arabic, Hindi, and Indonesian.
+- **Modern UI:** Jetpack Compose and Material 3 with a midnight-ink palette, a true AMOLED black mode, a status hero card, grouped section cards with hairline borders, animated page transitions and an in-app back stack (Android back leaves a section before the app), plus localization in 17 languages: English, Italian, Spanish, French, German, Portuguese, Dutch, Polish, Turkish, Russian, Ukrainian, Simplified Chinese, Japanese, Korean, Arabic, Hindi, and Indonesian.
 - **Root actions:** optional screenshot, flashlight, system toggles, lock screen, freeform window, and custom root command actions.
 
 ## Hardware architecture
@@ -61,6 +61,16 @@ The previous implementation used `pkill -f 'getevent -l'` when the pen was inser
 The current architecture uses `exec getevent` per reader, idempotent process ownership, background parsing, main-thread-only overlay operations, and a continuously available normal digitizer reader. Tablet Mode explicitly pauses that reader before taking ownership of the device.
 
 ## Release notes
+
+### 2.4 — Air Command themes, legacy extraction restore, refreshed dashboard
+
+- **229 Air Command themes for the classic wheel:** a dedicated Themes gallery (search, category chips, framed previews, a "Classic SpenCommand" default tile) ships 229 Air Command themes embedded as deduplicated WebP artwork (about 3.8 MB) from the Note 2 & 3, Cut-Out, Note Series, Sibinn and Note 4 & DN4 collections. Themes apply only to the classic wheel; picking one while the modern style is active switches to classic right away.
+- **Classic wheel is the default:** a fresh install starts on the classic style with the original SpenCommand frames until a theme is chosen.
+- **Themed opening animation:** the theme wheel opens with the same 18-frame clockwise sweep as the classic wheel (360 ms, reversed on close), starting from the artwork's own hinge measured from the image — full-disc Sibinn themes sweep a whole turn.
+- **Legacy extraction restored on switch-silent ROMs:** when the pen switch never sends live events (Galaxy Note 3), pen activity on the digitizer marks the pen as extracted and opens the wheel, and five idle seconds mark it inserted again; the battery-saver park is armed only by a live switch. As soon as a real switch event arrives the switch is the only presence source, so the Galaxy Note 20 pen-stay-out fix is unchanged (`InputPipelineTest.legacyActivityPromotesExtractionOnlyWithoutLiveSwitch` covers the rule).
+- **Refreshed dashboard UI:** midnight-ink palette with a sky-cyan accent, a hero status card with pills and primary Start/Stop actions, two-column section tiles with icons, titles and descriptions, grouped cards on every page, page intros, animated transitions and a proper in-app back stack — Android back returns to the home page before closing the app.
+- **Missing translations filled:** "System default" in 14 languages, the Polish device subtitle and the Italian/French Bluetooth label; key parity holds across all 17 languages and the English screenshots live in `docs/screenshots`.
+- **Android version aligned with the release line:** `versionName` is now `2.4` (`versionCode` 6), matching the `V2.4` tag.
 
 ### 2.3 — pen-stay-out fix for Galaxy Note 20
 
@@ -149,7 +159,7 @@ The current architecture uses `exec getevent` per reader, idempotent process own
 
 ## Hardware compatibility
 
-The hardware tested end to end by the maintainer is the Samsung Galaxy Note 3 SM-N9005 on the connected rooted ROM used by this repository. Since version 2.2, the **Samsung Galaxy Note 20 (c1s) on LineageOS** is also supported: it has no dedicated `w1` device, so the pen-slot switch is read from the digitizer node (`sec_e-pen`) that reports `SW_PEN_INSERTED` (community fix from PR #4). Since version 2.3, the idle presence fallback no longer overrides the switch once it has reported, so extraction stays detected after the digitizer reader was parked (community fix from PR #5). Compatibility with another device is not implied by the presence of an S Pen alone.
+The hardware tested end to end by the maintainer is the Samsung Galaxy Note 3 SM-N9005 on the connected rooted ROM used by this repository. Since version 2.2, the **Samsung Galaxy Note 20 (c1s) on LineageOS** is also supported: it has no dedicated `w1` device, so the pen-slot switch is read from the digitizer node (`sec_e-pen`) that reports `SW_PEN_INSERTED` (community fix from PR #4). Since version 2.3, the idle presence fallback no longer overrides the switch once it has reported, so extraction stays detected after the digitizer reader was parked (community fix from PR #5). Since version 2.4 the classic wheel is the default style with 229 embedded Air Command themes, and the legacy extraction rule runs again on switch-silent ROMs such as the Note 3 while switch-first devices keep the v2.3 rule. Compatibility with another device is not implied by the presence of an S Pen alone.
 
 Potential, unverified targets include Galaxy Note 4/Edge/5/7 devices, Galaxy Note 8/9/10 devices, Galaxy Tab models with a Wacom digitizer, and other rooted Android hardware that exposes a compatible Linux input node with `ABS_X`, `ABS_Y`, pressure, `BTN_TOUCH`, and `BTN_STYLUS`. Each target needs its own device-name, axis-range, switch-polarity, kernel-permission, and orientation validation.
 
