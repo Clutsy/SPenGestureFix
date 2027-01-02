@@ -59,6 +59,20 @@ class SPenGestureService : Service() {
         ): Boolean = isPenIdle(now, lastInputAt) && penPresent
 
         /**
+         * Whether the idle rule may infer INSERTED at all. The fallback exists
+         * only for ROMs whose pen switch never fires; a switch that has reported
+         * REMOVED must not be overridden by a stale idle clock, because the
+         * digitizer reader is parked while the pen is stored and lastInputAt is
+         * minutes old at the moment the pen is pulled out. Injectable for tests.
+         */
+        @JvmStatic
+        fun shouldInferInsertedFromIdle(
+            now: Long,
+            lastInputAt: Long,
+            switchPresence: PenPresenceState
+        ): Boolean = switchPresence == PenPresenceState.UNKNOWN && isPenIdle(now, lastInputAt)
+
+        /**
          * Only a real slot-switch event may flip presence. The old presence
          * fallback promoted ANY digitizer event to "pen extracted", which
          * auto-opened the wheel on ordinary writing. It now only feeds the
@@ -118,15 +132,20 @@ class SPenGestureService : Service() {
     private var removeTabletModeListener: (() -> Unit)? = null
 
     /**
-     * Presence fallback: a pen is treated as extracted while input events keep
-     * arriving and as inserted after five seconds without pen input. This only
-     * updates state; it never blocks or gates the active reader.
+     * Presence fallback for ROMs whose slot switch never fires: a pen is treated
+     * as extracted while input events keep arriving and as inserted after five
+     * seconds without pen input. It applies ONLY while the switch has never
+     * reported (`switchPresence == UNKNOWN`); once the switch has spoken it is
+     * the sole authority, because right after a real extraction the digitizer
+     * reader has only just been restarted and `lastInputAt` is still stale from
+     * the parked slot. This only updates state; it never blocks or gates the
+     * active reader.
      */
     private val presenceWatchdog = object : Runnable {
         override fun run() {
             val now = SystemClock.elapsedRealtime()
             if (presenceState.get() != PenPresenceState.INSERTED &&
-                isPenIdle(now, PenInputActivity.lastInputAt())
+                shouldInferInsertedFromIdle(now, PenInputActivity.lastInputAt(), switchPresence)
             ) {
                 // Inferred state: NOT from the switch, so it must never arm
                 // the battery-saver park (nothing would wake the reader up).
