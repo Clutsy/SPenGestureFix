@@ -15,7 +15,7 @@
     <string name="settings_autostart_pen_desc">Afficher la roue dès qu’une entrée du stylet est détectée (stylet retiré). Après 5 secondes sans entrée, le stylet est considéré inséré</string>
     <string name="settings_language_en">English</string>
     <string name="settings_language_it">Italiano</string>
-    <string name="settings_language_system">System default</string>
+    <string name="settings_language_system">Par défaut du système</string>
     <string name="section_spen_button">Bouton S Pen — programmable</string>
     <string name="hint_tap_row">Touchez une ligne pour changer l’action</string>
     <string name="gesture_click">Clic simple</string>
@@ -77,7 +77,7 @@
     <string name="action_pen_window">Fenêtre flottante (Pen Window)</string>
     <string name="action_flashlight">Lampe torche</string>
     <string name="action_wifi">Wi-Fi on/off</string>
-    <string name="action_bluetooth">Bluetooth on/off</string>
+    <string name="action_bluetooth">Bluetooth activé/désactivé</string>
     <string name="action_mute">Couper/rétablir le son</string>
     <string name="action_lock_screen">Verrouiller l’écran</string>
     <string name="action_custom_shell">Commande root personnalisée</string>
@@ -214,6 +214,18 @@
     <string name="wheel_style_subtitle">Arc moderne ou l\'éventail classique SpenCommand dans le coin inférieur droit</string>
     <string name="wheel_style_modern">Moderne</string>
     <string name="wheel_style_retro">Classique</string>
+    <string name="section_themes">Thèmes de la roue</string>
+    <string name="themes_subtitle">Thèmes Air Command pour la roue classique</string>
+    <string name="themes_classic_hint">Les thèmes s’appliquent à la roue classique</string>
+    <string name="themes_use_classic">Utiliser la roue classique</string>
+    <string name="wheel_theme_default">Classique SpenCommand</string>
+    <string name="wheel_theme_title">Thème de la roue</string>
+    <string name="wheel_theme_subtitle">Graphismes d’origine des thèmes Air Command</string>
+    <string name="wheel_theme_choose">Choisir un thème</string>
+    <string name="wheel_theme_search">Rechercher des thèmes</string>
+    <string name="wheel_theme_all">Tous</string>
+    <string name="wheel_theme_none">Aucun thème sélectionné</string>
+    <string name="wheel_action_close">Fermer</string>
     <string name="wheel_slot_count_title">Emplacements sur la roue</string>
     <string name="action_scrapbook">Collection</string>
     <string name="action_offscreen_memo">Mémo hors écran</string>

@@ -15,7 +15,7 @@
     <string name="settings_autostart_pen_desc">检测到触控笔输入（已拔出）时显示圆环。超过5秒无输入则视为已插入</string>
     <string name="settings_language_en">English</string>
     <string name="settings_language_it">Italiano</string>
-    <string name="settings_language_system">System default</string>
+    <string name="settings_language_system">跟随系统</string>
     <string name="section_spen_button">S Pen按键 — 可编程</string>
     <string name="hint_tap_row">点按某一行以更改操作</string>
     <string name="gesture_click">单击</string>
@@ -214,6 +214,18 @@
     <string name="wheel_style_subtitle">现代弧形，或右下角的经典 SpenCommand 扇形</string>
     <string name="wheel_style_modern">现代</string>
     <string name="wheel_style_retro">经典</string>
+    <string name="section_themes">转轮主题</string>
+    <string name="themes_subtitle">经典转轮的 Air Command 主题</string>
+    <string name="themes_classic_hint">主题仅适用于经典转轮</string>
+    <string name="themes_use_classic">使用经典转轮</string>
+    <string name="wheel_theme_default">经典 SpenCommand</string>
+    <string name="wheel_theme_title">转轮主题</string>
+    <string name="wheel_theme_subtitle">原版 Air Command 主题图形</string>
+    <string name="wheel_theme_choose">选择主题</string>
+    <string name="wheel_theme_search">搜索主题</string>
+    <string name="wheel_theme_all">全部</string>
+    <string name="wheel_theme_none">未选择主题</string>
+    <string name="wheel_action_close">关闭</string>
     <string name="wheel_slot_count_title">转轮上的格数</string>
     <string name="action_scrapbook">剪贴收藏</string>
     <string name="action_offscreen_memo">息屏备忘</string>

@@ -15,7 +15,7 @@
     <string name="settings_autostart_pen_desc">Tampilkan roda saat input pena terdeteksi (pena dikeluarkan). Setelah 5 detik tanpa input, pena dianggap dimasukkan</string>
     <string name="settings_language_en">English</string>
     <string name="settings_language_it">Italiano</string>
-    <string name="settings_language_system">System default</string>
+    <string name="settings_language_system">Default sistem</string>
     <string name="section_spen_button">Tombol S Pen — dapat diprogram</string>
     <string name="hint_tap_row">Ketuk baris untuk mengubah aksi</string>
     <string name="gesture_click">Klik tunggal</string>
@@ -214,6 +214,18 @@
     <string name="wheel_style_subtitle">Busur modern atau kipas klasik SpenCommand di sudut kanan bawah</string>
     <string name="wheel_style_modern">Modern</string>
     <string name="wheel_style_retro">Klasik</string>
+    <string name="section_themes">Tema roda</string>
+    <string name="themes_subtitle">Tema Air Command untuk roda klasik</string>
+    <string name="themes_classic_hint">Tema berlaku untuk roda klasik</string>
+    <string name="themes_use_classic">Gunakan roda klasik</string>
+    <string name="wheel_theme_default">Klasik SpenCommand</string>
+    <string name="wheel_theme_title">Tema roda</string>
+    <string name="wheel_theme_subtitle">Grafis asli tema Air Command</string>
+    <string name="wheel_theme_choose">Pilih tema</string>
+    <string name="wheel_theme_search">Cari tema</string>
+    <string name="wheel_theme_all">Semua</string>
+    <string name="wheel_theme_none">Belum ada tema dipilih</string>
+    <string name="wheel_action_close">Tutup</string>
     <string name="wheel_slot_count_title">Slot pada roda</string>
     <string name="action_scrapbook">Buku potongan</string>
     <string name="action_offscreen_memo">Memo luar layar</string>

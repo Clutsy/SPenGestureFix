@@ -86,7 +86,7 @@
     <string name="action_pen_window">Finestra fluttuante (Pen Window)</string>
     <string name="action_flashlight">Torcia</string>
     <string name="action_wifi">Wi-Fi on/off</string>
-    <string name="action_bluetooth">Bluetooth on/off</string>
+    <string name="action_bluetooth">Bluetooth acceso/spento</string>
     <string name="action_mute">Silenzia/riattiva volume</string>
     <string name="action_lock_screen">Blocca schermo</string>
     <string name="action_custom_shell">Comando root personalizzato</string>
@@ -229,6 +229,18 @@
     <string name="wheel_style_subtitle">Arco moderno o il classico ventaglio SpenCommand nell\'angolo in basso a destra</string>
     <string name="wheel_style_modern">Moderna</string>
     <string name="wheel_style_retro">Classica</string>
+    <string name="section_themes">Temi della ruota</string>
+    <string name="themes_subtitle">Temi Air Command per la ruota classica</string>
+    <string name="themes_classic_hint">I temi si applicano alla ruota classica</string>
+    <string name="themes_use_classic">Usa ruota classica</string>
+    <string name="wheel_theme_default">Classico SpenCommand</string>
+    <string name="wheel_theme_title">Tema della ruota</string>
+    <string name="wheel_theme_subtitle">Grafica originale dei temi Air Command</string>
+    <string name="wheel_theme_choose">Scegli tema</string>
+    <string name="wheel_theme_search">Cerca temi</string>
+    <string name="wheel_theme_all">Tutti</string>
+    <string name="wheel_theme_none">Nessun tema selezionato</string>
+    <string name="wheel_action_close">Chiudi</string>
     <string name="wheel_slot_count_title">Spicchi sulla ruota</string>
     <string name="action_scrapbook">Raccolta</string>
     <string name="action_offscreen_memo">Memo off-screen</string>

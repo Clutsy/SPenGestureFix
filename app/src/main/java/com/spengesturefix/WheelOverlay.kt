@@ -81,27 +81,35 @@ class WheelOverlay(context: Context) {
             when (existing) {
                 is WheelView -> existing.playEnterAnimation()
                 is RetroWheelView -> existing.playEnterAnimation()
+                is ThemeWheelView -> existing.playEnterAnimation()
             }
             return
         }
 
         val metrics = appContext.resources.displayMetrics
         val shortSide = min(metrics.widthPixels, metrics.heightPixels).coerceAtLeast(1)
-        val retro = WheelStyle.load(appContext) == WheelStyle.RETRO
+        val style = WheelStyle.load(appContext)
+        val retro = style == WheelStyle.RETRO
+        // Classic wheel with a chosen Air Command theme: theme artwork on the
+        // authentic 196dp canvas. No theme selected = original SpenCommand frames.
+        val theme = if (retro) WheelThemeCatalog.selectedTheme(appContext) else null
         // Classic serves the configured count on discs spread evenly along
         // the authentic button spiral (4–7; the artwork disc spots are only
         // the reference path, the original app laid its buttons at runtime).
         val slots = WheelConfig.loadSlots(appContext)
         // RETRO sizes the original SpenCommand window by the number of
         // placed gestures: the fan scales 150/165/180dp (4/5/6 discs) so
-        // fewer slots never leave dead space around the artwork.
-        val size = if (retro) {
-            dp(RetroWheelLayout.panelDpFor(slots.size))
-        } else {
-            val minimum = dp(240f).coerceAtMost(shortSide)
-            (shortSide * 0.66f).roundToInt()
-                .coerceAtLeast(minimum)
-                .coerceAtMost(shortSide)
+        // fewer slots never leave dead space around the artwork. Themed
+        // classic wheels always keep the authentic 196dp Air Command canvas.
+        val size = when {
+            retro && theme != null -> dp(ThemeWheelLayout.CANVAS_DP)
+            retro -> dp(RetroWheelLayout.panelDpFor(slots.size))
+            else -> {
+                val minimum = dp(240f).coerceAtMost(shortSide)
+                (shortSide * 0.66f).roundToInt()
+                    .coerceAtLeast(minimum)
+                    .coerceAtMost(shortSide)
+            }
         }
         val inset = dp(10f)
         val accent = WheelConfig.getWheelColor(appContext).toArgb()
@@ -111,16 +119,23 @@ class WheelOverlay(context: Context) {
             }
             dismiss()
         }
-        val view = if (retro) {
-            RetroWheelView(
+        val view = when {
+            retro && theme != null -> ThemeWheelView(
+                context = appContext,
+                theme = theme,
+                slots = slots,
+                accent = accent,
+                onSlotTapped = onSlotTapped,
+                onDismiss = ::dismiss
+            )
+            retro -> RetroWheelView(
                 context = appContext,
                 slots = slots,
                 accent = accent,
                 onSlotTapped = onSlotTapped,
                 onDismiss = ::dismiss
             )
-        } else {
-            WheelView(
+            else -> WheelView(
                 context = appContext,
                 slots = slots,
                 accent = accent,
@@ -157,6 +172,7 @@ class WheelOverlay(context: Context) {
             when (view) {
                 is WheelView -> view.playEnterAnimation()
                 is RetroWheelView -> view.playEnterAnimation()
+                is ThemeWheelView -> view.playEnterAnimation()
             }
         } catch (_: WindowManager.BadTokenException) {
             visible = false
@@ -175,6 +191,7 @@ class WheelOverlay(context: Context) {
         when (current) {
             is WheelView -> current.playExitAnimation { view -> removeIfCurrent(view) }
             is RetroWheelView -> current.playExitAnimation { view -> removeIfCurrent(view) }
+            is ThemeWheelView -> current.playExitAnimation { view -> removeIfCurrent(view) }
         }
     }
 

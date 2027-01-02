@@ -15,7 +15,7 @@
     <string name="settings_autostart_pen_desc">Kalem girişi algılandığında tekerleği göster (kalem çıkarıldı). 5 saniye giriş olmazsa kalem takılı sayılır</string>
     <string name="settings_language_en">English</string>
     <string name="settings_language_it">Italiano</string>
-    <string name="settings_language_system">System default</string>
+    <string name="settings_language_system">Sistem varsayılanı</string>
     <string name="section_spen_button">S Pen Düğmesi — programlanabilir</string>
     <string name="hint_tap_row">Eylemi değiştirmek için bir satıra dokunun</string>
     <string name="gesture_click">Tek tıklama</string>
@@ -214,6 +214,18 @@
     <string name="wheel_style_subtitle">Modern yay veya sağ alt köşedeki klasik SpenCommand yelpazesi</string>
     <string name="wheel_style_modern">Modern</string>
     <string name="wheel_style_retro">Klasik</string>
+    <string name="section_themes">Tekerlek temaları</string>
+    <string name="themes_subtitle">Klasik tekerlek için Air Command temaları</string>
+    <string name="themes_classic_hint">Temalar klasik tekerlekte geçerlidir</string>
+    <string name="themes_use_classic">Klasik tekerleği kullan</string>
+    <string name="wheel_theme_default">Klasik SpenCommand</string>
+    <string name="wheel_theme_title">Tekerlek teması</string>
+    <string name="wheel_theme_subtitle">Orijinal Air Command tema görselleri</string>
+    <string name="wheel_theme_choose">Tema seç</string>
+    <string name="wheel_theme_search">Tema ara</string>
+    <string name="wheel_theme_all">Tümü</string>
+    <string name="wheel_theme_none">Tema seçilmedi</string>
+    <string name="wheel_action_close">Kapat</string>
     <string name="wheel_slot_count_title">Tekerlekteki dilimler</string>
     <string name="action_scrapbook">Karalama defteri</string>
     <string name="action_offscreen_memo">Ekran dışı not</string>

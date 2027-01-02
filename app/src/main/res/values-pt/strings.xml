@@ -15,7 +15,7 @@
     <string name="settings_autostart_pen_desc">Mostrar a roda quando for detectada entrada da caneta (extraída). Após 5 segundos sem entrada, a caneta é considerada inserida</string>
     <string name="settings_language_en">English</string>
     <string name="settings_language_it">Italiano</string>
-    <string name="settings_language_system">System default</string>
+    <string name="settings_language_system">Padrão do sistema</string>
     <string name="section_spen_button">Botão da S Pen — programável</string>
     <string name="hint_tap_row">Toque em uma linha para alterar a ação</string>
     <string name="gesture_click">Clique único</string>
@@ -214,6 +214,18 @@
     <string name="wheel_style_subtitle">Arco moderno ou o leque clássico do SpenCommand no canto inferior direito</string>
     <string name="wheel_style_modern">Moderna</string>
     <string name="wheel_style_retro">Clássica</string>
+    <string name="section_themes">Temas da roda</string>
+    <string name="themes_subtitle">Temas Air Command para a roda clássica</string>
+    <string name="themes_classic_hint">Os temas aplicam-se à roda clássica</string>
+    <string name="themes_use_classic">Usar roda clássica</string>
+    <string name="wheel_theme_default">Clássico SpenCommand</string>
+    <string name="wheel_theme_title">Tema da roda</string>
+    <string name="wheel_theme_subtitle">Arte original dos temas Air Command</string>
+    <string name="wheel_theme_choose">Escolher tema</string>
+    <string name="wheel_theme_search">Pesquisar temas</string>
+    <string name="wheel_theme_all">Todos</string>
+    <string name="wheel_theme_none">Nenhum tema selecionado</string>
+    <string name="wheel_action_close">Fechar</string>
     <string name="wheel_slot_count_title">Setores na roda</string>
     <string name="action_scrapbook">Coleção</string>
     <string name="action_offscreen_memo">Nota fora da tela</string>

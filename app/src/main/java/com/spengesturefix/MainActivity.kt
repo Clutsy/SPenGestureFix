@@ -35,7 +35,8 @@ class MainActivity : AppCompatActivity() {
     private var gestures by mutableStateOf<Map<GestureKind, PenAction>>(emptyMap())
     private var wheelSlots by mutableStateOf<List<PenAction>>(emptyList())
     private var wheelColor by mutableStateOf(androidx.compose.ui.graphics.Color(0xFF29B6F6))
-    private var wheelStyle by mutableStateOf(WheelStyle.MODERN)
+    private var wheelStyle by mutableStateOf(WheelStyle.RETRO)
+    private var wheelThemeId by mutableStateOf<String?>(null)
     private var wheelSlotCount by mutableStateOf(WheelConfig.DEFAULT_SLOT_COUNT)
     private val startPending = AtomicBoolean(false)
 
@@ -119,6 +120,7 @@ class MainActivity : AppCompatActivity() {
                     wheelColor = wheelColor,
                     wheelStyle = wheelStyle,
                     wheelSlotCount = wheelSlotCount,
+                    wheelThemeId = wheelThemeId,
                     onCheckRoot = ::checkRoot,
                     onRequestOverlay = ::requestOverlayPermission,
                     onStartService = ::requestPermissionsAndStart,
@@ -148,6 +150,16 @@ class MainActivity : AppCompatActivity() {
                     onWheelStyleChanged = {
                         wheelStyle = it
                         WheelStyle.save(this, it)
+                    },
+                    onWheelThemeChanged = { id ->
+                        wheelThemeId = id
+                        WheelThemeCatalog.setSelectedId(this, id)
+                        // Themes belong to the classic wheel: picking one
+                        // switches the wheel to classic right away.
+                        if (id != null && wheelStyle != WheelStyle.RETRO) {
+                            wheelStyle = WheelStyle.RETRO
+                            WheelStyle.save(this, WheelStyle.RETRO)
+                        }
                     },
                     onWheelSlotCountChanged = { count ->
                         WheelConfig.resizeSlots(this, count)
@@ -212,6 +224,7 @@ class MainActivity : AppCompatActivity() {
         wheelSlots = WheelConfig.loadSlots(this)
         wheelColor = WheelConfig.getWheelColor(this)
         wheelStyle = WheelStyle.load(this)
+        wheelThemeId = WheelThemeCatalog.selectedId(this)
         wheelSlotCount = WheelConfig.slotCount(this)
     }
 

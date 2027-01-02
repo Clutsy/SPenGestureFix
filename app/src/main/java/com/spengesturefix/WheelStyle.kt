@@ -6,12 +6,10 @@ import android.content.Context
  * Visual style of the Air Command wheel.
  *
  * [MODERN] is the app's own even quarter-arc fan with labeled discs.
- * [RETRO] reproduces the classic SpenCommand wheel extracted by reverse
- * engineering `SpenCommand_1238_pp_BETA1.apk`: a black translucent fan
- * anchored in the lower-right corner, small icon-only discs laid out along
- * the original measured geometry (radii 40..118dp, angles -51..+44 degrees
- * from vertical), with the selected action's name shown in a readout near
- * the anchor instead of labels under each icon.
+ * [RETRO] is the classic SpenCommand fan anchored in the lower-right corner:
+ * either the original 18-frame animation extracted from SpenCommand itself,
+ * or one of the embedded Air Command themes (see [WheelThemeCatalog]) drawn on
+ * the authentic 196dp canvas. Classic is the default style.
  */
 enum class WheelStyle(val labelResId: Int) {
     MODERN(R.string.wheel_style_modern),
@@ -21,14 +19,15 @@ enum class WheelStyle(val labelResId: Int) {
         private const val PREFS = "spen_wheel"
         private const val KEY_STYLE = "wheel_style"
 
+        /** Classic wheel is the default for a fresh install. */
         fun load(context: Context): WheelStyle =
             try {
                 valueOf(
                     context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                        .getString(KEY_STYLE, MODERN.name) ?: MODERN.name
+                        .getString(KEY_STYLE, RETRO.name) ?: RETRO.name
                 )
             } catch (_: Exception) {
-                MODERN
+                RETRO
             }
 
         fun save(context: Context, style: WheelStyle) {

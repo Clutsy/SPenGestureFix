@@ -15,7 +15,7 @@
     <string name="settings_autostart_pen_desc">Pokaż koło po wykryciu wejścia rysika (wyjętego). Po 5 sekundach bez wejścia rysik jest uznawany za włożony</string>
     <string name="settings_language_en">English</string>
     <string name="settings_language_it">Italiano</string>
-    <string name="settings_language_system">System default</string>
+    <string name="settings_language_system">Domyślny systemowy</string>
     <string name="section_spen_button">Przycisk S Pena — programowalny</string>
     <string name="hint_tap_row">Dotknij wiersz, aby zmienić akcję</string>
     <string name="gesture_click">Pojedyncze kliknięcie</string>
@@ -54,7 +54,7 @@
     <string name="btn_start_tablet">Uruchom tryb tabletu</string>
     <string name="btn_tablet_settings">Ustawienia</string>
     <string name="footer_experimental">Pen Window i wykrywanie wyjęcia rysika są eksperymentalne. Zobacz README.</string>
-    <string name="subtitle_device">S Pen digitizer · sec_e-pen</string>
+    <string name="subtitle_device">Digitalizator S Pen · sec_e-pen</string>
     <string name="perm_title">Wymagane uprawnienia</string>
     <string name="perm_overlay">Uprawnienie nakładki jest wymagane do wyświetlania koła i gestów nad innymi aplikacjami.</string>
     <string name="perm_notification">Uprawnienie powiadomień jest wymagane do działania usługi w tle.</string>
@@ -214,6 +214,18 @@
     <string name="wheel_style_subtitle">Nowoczesny łuk lub klasyczny wachlarz SpenCommand w prawym dolnym rogu</string>
     <string name="wheel_style_modern">Nowoczesny</string>
     <string name="wheel_style_retro">Klasyczny</string>
+    <string name="section_themes">Motywy koła</string>
+    <string name="themes_subtitle">Motywy Air Command dla klasycznego koła</string>
+    <string name="themes_classic_hint">Motywy dotyczą klasycznego koła</string>
+    <string name="themes_use_classic">Użyj klasycznego koła</string>
+    <string name="wheel_theme_default">Klasyczny SpenCommand</string>
+    <string name="wheel_theme_title">Motyw koła</string>
+    <string name="wheel_theme_subtitle">Oryginalna grafika motywów Air Command</string>
+    <string name="wheel_theme_choose">Wybierz motyw</string>
+    <string name="wheel_theme_search">Szukaj motywów</string>
+    <string name="wheel_theme_all">Wszystkie</string>
+    <string name="wheel_theme_none">Nie wybrano motywu</string>
+    <string name="wheel_action_close">Zamknij</string>
     <string name="wheel_slot_count_title">Segmenty na kole</string>
     <string name="action_scrapbook">Wycinanki</string>
     <string name="action_offscreen_memo">Notatka poza ekranem</string>

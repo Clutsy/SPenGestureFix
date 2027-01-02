@@ -15,7 +15,7 @@
     <string name="settings_autostart_pen_desc">ペン入力が検出されたらホイールを表示します（ペンは取り外されています）。5秒間入力がなければペンは挿入済みとみなされます</string>
     <string name="settings_language_en">English</string>
     <string name="settings_language_it">Italiano</string>
-    <string name="settings_language_system">System default</string>
+    <string name="settings_language_system">システムのデフォルト</string>
     <string name="section_spen_button">S Penボタン — プログラム可能</string>
     <string name="hint_tap_row">行をタップしてアクションを変更</string>
     <string name="gesture_click">シングルクリック</string>
@@ -214,6 +214,18 @@
     <string name="wheel_style_subtitle">モダンな円弧、または右下のクラシックな SpenCommand 扇形</string>
     <string name="wheel_style_modern">モダン</string>
     <string name="wheel_style_retro">クラシック</string>
+    <string name="section_themes">ホイールのテーマ</string>
+    <string name="themes_subtitle">クラシックホイール用の Air Command テーマ</string>
+    <string name="themes_classic_hint">テーマはクラシックホイールに適用されます</string>
+    <string name="themes_use_classic">クラシックホイールを使う</string>
+    <string name="wheel_theme_default">クラシック SpenCommand</string>
+    <string name="wheel_theme_title">ホイールのテーマ</string>
+    <string name="wheel_theme_subtitle">Air Command テーマのオリジナル画像</string>
+    <string name="wheel_theme_choose">テーマを選ぶ</string>
+    <string name="wheel_theme_search">テーマを検索</string>
+    <string name="wheel_theme_all">すべて</string>
+    <string name="wheel_theme_none">テーマが選択されていません</string>
+    <string name="wheel_action_close">閉じる</string>
     <string name="wheel_slot_count_title">ホイールのスロット数</string>
     <string name="action_scrapbook">スクラップブック</string>
     <string name="action_offscreen_memo">画面外メモ</string>

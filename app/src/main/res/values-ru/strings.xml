@@ -15,7 +15,7 @@
     <string name="settings_autostart_pen_desc">Показывать колесо при обнаружении ввода от пера (извлечено). Если 5 секунд нет ввода, перо считается вставленным</string>
     <string name="settings_language_en">English</string>
     <string name="settings_language_it">Italiano</string>
-    <string name="settings_language_system">System default</string>
+    <string name="settings_language_system">По умолчанию в системе</string>
     <string name="section_spen_button">Кнопка S Pen — настраиваемая</string>
     <string name="hint_tap_row">Нажмите на строку, чтобы изменить действие</string>
     <string name="gesture_click">Одиночный клик</string>
@@ -214,6 +214,18 @@
     <string name="wheel_style_subtitle">Современная дуга или классический веер SpenCommand в правом нижнем углу</string>
     <string name="wheel_style_modern">Современный</string>
     <string name="wheel_style_retro">Классический</string>
+    <string name="section_themes">Темы колеса</string>
+    <string name="themes_subtitle">Темы Air Command для классического колеса</string>
+    <string name="themes_classic_hint">Темы применяются к классическому колесу</string>
+    <string name="themes_use_classic">Использовать классическое колесо</string>
+    <string name="wheel_theme_default">Классический SpenCommand</string>
+    <string name="wheel_theme_title">Тема колеса</string>
+    <string name="wheel_theme_subtitle">Оригинальная графика тем Air Command</string>
+    <string name="wheel_theme_choose">Выбрать тему</string>
+    <string name="wheel_theme_search">Поиск тем</string>
+    <string name="wheel_theme_all">Все</string>
+    <string name="wheel_theme_none">Тема не выбрана</string>
+    <string name="wheel_action_close">Закрыть</string>
     <string name="wheel_slot_count_title">Секторов на колесе</string>
     <string name="action_scrapbook">Подборка</string>
     <string name="action_offscreen_memo">Заметка вне экрана</string>

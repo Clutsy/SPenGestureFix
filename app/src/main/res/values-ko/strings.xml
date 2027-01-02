@@ -15,7 +15,7 @@
     <string name="settings_autostart_pen_desc">펜 입력이 감지되면 휠을 표시합니다(펜 분리됨). 5초 동안 입력이 없으면 펜이 삽입된 것으로 간주합니다</string>
     <string name="settings_language_en">English</string>
     <string name="settings_language_it">Italiano</string>
-    <string name="settings_language_system">System default</string>
+    <string name="settings_language_system">시스템 기본값</string>
     <string name="section_spen_button">S Pen 버튼 — 프로그래밍 가능</string>
     <string name="hint_tap_row">행을 탭하여 동작 변경</string>
     <string name="gesture_click">한 번 클릭</string>
@@ -214,6 +214,18 @@
     <string name="wheel_style_subtitle">모던 아크 또는 오른쪽 아래 모서리의 클래식 SpenCommand 부채꼴</string>
     <string name="wheel_style_modern">모던</string>
     <string name="wheel_style_retro">클래식</string>
+    <string name="section_themes">휠 테마</string>
+    <string name="themes_subtitle">클래식 휠용 Air Command 테마</string>
+    <string name="themes_classic_hint">테마는 클래식 휠에 적용됩니다</string>
+    <string name="themes_use_classic">클래식 휠 사용</string>
+    <string name="wheel_theme_default">클래식 SpenCommand</string>
+    <string name="wheel_theme_title">휠 테마</string>
+    <string name="wheel_theme_subtitle">원본 Air Command 테마 그래픽</string>
+    <string name="wheel_theme_choose">테마 선택</string>
+    <string name="wheel_theme_search">테마 검색</string>
+    <string name="wheel_theme_all">전체</string>
+    <string name="wheel_theme_none">선택한 테마 없음</string>
+    <string name="wheel_action_close">닫기</string>
     <string name="wheel_slot_count_title">휠 슬롯 수</string>
     <string name="action_scrapbook">스크랩북</string>
     <string name="action_offscreen_memo">화면 꺼진 메모</string>

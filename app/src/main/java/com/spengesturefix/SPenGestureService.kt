@@ -73,6 +73,18 @@ class SPenGestureService : Service() {
         ): Boolean = switchPresence == PenPresenceState.UNKNOWN && isPenIdle(now, lastInputAt)
 
         /**
+         * Legacy presence rule (restored): while the slot switch has never
+         * sent a live event, pen activity on the digitizer marks the pen as
+         * extracted. A device with a working switch (Galaxy Note 20) is never
+         * affected: the first live switch event switches to switch authority.
+         */
+        @JvmStatic
+        fun shouldPromoteActivityToRemoved(
+            presence: PenPresenceState,
+            liveSwitchSeen: Boolean
+        ): Boolean = !liveSwitchSeen && presence != PenPresenceState.REMOVED
+
+        /**
          * Only a real slot-switch event may flip presence. The old presence
          * fallback promoted ANY digitizer event to "pen extracted", which
          * auto-opened the wheel on ordinary writing. It now only feeds the
@@ -96,6 +108,15 @@ class SPenGestureService : Service() {
     @Volatile private var switchPresence = PenPresenceState.UNKNOWN
 
     /**
+     * True once a real EV_SW event arrived from the presence reader. Until
+     * then the switch counts as silent (some ROMs only expose the state,
+     * e.g. Note 3 `epen_connection`) and the legacy rules apply: pen activity
+     * marks extraction, five idle seconds mark insertion, and the digitizer
+     * reader is never parked (nothing else could wake it).
+     */
+    @Volatile private var liveSwitchSeen = false
+
+    /**
      * Battery saver: when the slot switch confirms the pen is stored and no
      * input arrived for five seconds, the digitizer reader process is parked
      * entirely. Pulling the pen out fires a real switch event which restarts
@@ -104,8 +125,15 @@ class SPenGestureService : Service() {
     private val digitizerSleepWatchdog = object : Runnable {
         override fun run() {
             val now = SystemClock.elapsedRealtime()
+            // Park only when a live switch has confirmed the pen is stored:
+            // on switch-silent ROMs (Note 3) parking would kill the only
+            // extraction source, so the legacy activity rule needs it awake.
             if (AppSettings.isBatterySaver(applicationContext) &&
-                shouldSleepDigitizer(now, PenInputActivity.lastInputAt(), switchPresence == PenPresenceState.INSERTED) &&
+                shouldSleepDigitizer(
+                    now,
+                    PenInputActivity.lastInputAt(),
+                    liveSwitchSeen && switchPresence == PenPresenceState.INSERTED
+                ) &&
                 digitizerReader?.isRunning == true &&
                 !TabletModeState.isActive
             ) {
@@ -132,20 +160,25 @@ class SPenGestureService : Service() {
     private var removeTabletModeListener: (() -> Unit)? = null
 
     /**
-     * Presence fallback for ROMs whose slot switch never fires: a pen is treated
-     * as extracted while input events keep arriving and as inserted after five
-     * seconds without pen input. It applies ONLY while the switch has never
-     * reported (`switchPresence == UNKNOWN`); once the switch has spoken it is
-     * the sole authority, because right after a real extraction the digitizer
-     * reader has only just been restarted and `lastInputAt` is still stale from
-     * the parked slot. This only updates state; it never blocks or gates the
-     * active reader.
+     * Presence fallback (legacy rule). It runs ONLY until a live switch event
+     * has been seen (`liveSwitchSeen == false`): then the pen is treated as
+     * extracted on pen activity and as inserted after five seconds without
+     * pen input, which keeps switch-silent ROMs (Note 3) working. Once the
+     * switch has reported live, it is the sole authority, because right after
+     * a real extraction the digitizer reader has only just been restarted and
+     * `lastInputAt` is still stale from the parked slot (Note 20 fix). This
+     * only updates state; it never blocks or gates the active reader.
      */
     private val presenceWatchdog = object : Runnable {
         override fun run() {
             val now = SystemClock.elapsedRealtime()
+            // Switch authority (Note 20): once a live switch event arrived,
+            // the switch is the only presence source (v2.3 fix preserved).
+            // Legacy mode (switch silent, Note 3): five idle seconds mark the
+            // pen as inserted again; the next pen activity marks it extracted.
+            val switchAuthority = if (liveSwitchSeen) switchPresence else PenPresenceState.UNKNOWN
             if (presenceState.get() != PenPresenceState.INSERTED &&
-                shouldInferInsertedFromIdle(now, PenInputActivity.lastInputAt(), switchPresence)
+                shouldInferInsertedFromIdle(now, PenInputActivity.lastInputAt(), switchAuthority)
             ) {
                 // Inferred state: NOT from the switch, so it must never arm
                 // the battery-saver park (nothing would wake the reader up).
@@ -207,9 +240,10 @@ class SPenGestureService : Service() {
     }
 
     /**
-     * Presence state comes ONLY from the physical slot switch now. Digitizer
-     * events just mark pen activity (and wake the parked reader); treating
-     * them as extraction opened the wheel on every ordinary pen touch.
+     * Presence comes from the physical slot switch when it reports live
+     * events. On switch-silent ROMs (Note 3) digitizer pen activity marks
+     * extraction (legacy rule); it never flips presence once a live switch
+     * event has been seen (Note 20 fix).
      */
     private fun startDigitizerReader() {
         if (TabletModeState.isActive || digitizerReader?.isRunning == true) return
@@ -222,12 +256,20 @@ class SPenGestureService : Service() {
 
         Log.i(TAG, "Starting digitizer reader on $digitizerPath")
         val reader = EPenInputReader(digitizerPath) { type, code, value ->
-            // This callback stays on the reader thread. The analyzer posts only
-            // low-frequency gesture results to the main looper.
-            if (!TabletModeState.isActive) gestureAnalyzer.onEvent(type, code, value)
-            // Every digitizer event feeds the idle clock used by the presence
-            // inference. It NEVER flips presence itself.
-            PenInputActivity.mark()
+            // EV_SW events belong to the presence reader (the Note 20 exposes
+            // the pen switch on the digitizer node too); never treat a switch
+            // event as pen activity.
+            if (type != "EV_SW") {
+                // This callback stays on the reader thread. The analyzer posts only
+                // low-frequency gesture results to the main looper.
+                if (!TabletModeState.isActive) gestureAnalyzer.onEvent(type, code, value)
+                // Every digitizer event feeds the idle clock used by the presence
+                // inference. With a live slot switch it NEVER flips presence.
+                PenInputActivity.mark()
+                // Legacy presence (no live switch event yet): pen activity means
+                // the pen left the slot, so it marks the pen as extracted.
+                maybePromotePenActivity()
+            }
         }
         synchronized(digitizerLock) {
             if (TabletModeState.isActive || digitizerReader?.isRunning == true) return
@@ -236,6 +278,21 @@ class SPenGestureService : Service() {
         }
         PenRuntimeState.publish(this, digitizerActive = true)
         updateNotification(getString(R.string.notif_active, digitizerPath))
+    }
+
+    /**
+     * Legacy extraction rule: pen input on the digitizer while the pen is
+     * still flagged inserted means the pen left the slot (its ROM switch is
+     * silent). Ignored as soon as a live switch event has been seen, so the
+     * Note 20 switch-first behavior is unchanged.
+     */
+    private fun maybePromotePenActivity() {
+        if (TabletModeState.isActive) return
+        val current = presenceState.get()
+        if (shouldPromoteActivityToRemoved(current, liveSwitchSeen)) {
+            Log.i(TAG, "Legacy presence: pen activity while stored, treating as extracted")
+            handlePresenceChanged(PenPresenceState.REMOVED, fromSwitch = false)
+        }
     }
 
     private fun startPresenceReader() {
@@ -260,7 +317,12 @@ class SPenGestureService : Service() {
         Log.i(TAG, "Starting presence reader on $presencePath")
         presenceReader = EPenInputReader(presencePath) { type, code, value ->
             PenPresenceDecoder.decode(type, code, value)
-                ?.let { handlePresenceChanged(it, fromSwitch = true) }
+                ?.let {
+                    // A live switch event switches to switch authority: the
+                    // legacy activity/idle rules stop from this moment on.
+                    liveSwitchSeen = true
+                    handlePresenceChanged(it, fromSwitch = true)
+                }
         }.also { it.start() }
     }
 

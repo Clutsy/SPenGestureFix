@@ -15,7 +15,7 @@
     <string name="settings_autostart_pen_desc">إظهار العجلة عند اكتشاف إدخال القلم (مُخرج). إذا لم يكن هناك إدخال لمدة 5 ثوانٍ، يعتبر القلم مُدخلًا</string>
     <string name="settings_language_en">English</string>
     <string name="settings_language_it">Italiano</string>
-    <string name="settings_language_system">System default</string>
+    <string name="settings_language_system">الافتراضي للنظام</string>
     <string name="section_spen_button">زر S Pen — قابل للبرمجة</string>
     <string name="hint_tap_row">اضغط على صف لتغيير الإجراء</string>
     <string name="gesture_click">نقرة واحدة</string>
@@ -214,6 +214,18 @@
     <string name="wheel_style_subtitle">القوس الحديث أو مروحة SpenCommand الكلاسيكية في الزاوية السفلية اليمنى</string>
     <string name="wheel_style_modern">حديث</string>
     <string name="wheel_style_retro">كلاسيكي</string>
+    <string name="section_themes">سمات العجلة</string>
+    <string name="themes_subtitle">سمات Air Command للعجلة الكلاسيكية</string>
+    <string name="themes_classic_hint">السمات تنطبق على العجلة الكلاسيكية</string>
+    <string name="themes_use_classic">استخدم العجلة الكلاسيكية</string>
+    <string name="wheel_theme_default">كلاسيكي SpenCommand</string>
+    <string name="wheel_theme_title">سمة العجلة</string>
+    <string name="wheel_theme_subtitle">رسومات سمات Air Command الأصلية</string>
+    <string name="wheel_theme_choose">اختر سمة</string>
+    <string name="wheel_theme_search">ابحث في السمات</string>
+    <string name="wheel_theme_all">الكل</string>
+    <string name="wheel_theme_none">لم يتم اختيار سمة</string>
+    <string name="wheel_action_close">إغلاق</string>
     <string name="wheel_slot_count_title">الخانات على العجلة</string>
     <string name="action_scrapbook">المجموعة</string>
     <string name="action_offscreen_memo">مذكرة خارج الشاشة</string>

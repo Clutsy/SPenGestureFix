@@ -166,6 +166,18 @@ class InputPipelineTest {
     }
 
     @Test
+    fun legacyActivityPromotesExtractionOnlyWithoutLiveSwitch() {
+        // Switch-silent ROM (Note 3): pen input marks the pen extracted.
+        assertEquals(true, SPenGestureService.shouldPromoteActivityToRemoved(PenPresenceState.INSERTED, false))
+        assertEquals(true, SPenGestureService.shouldPromoteActivityToRemoved(PenPresenceState.UNKNOWN, false))
+        assertEquals(false, SPenGestureService.shouldPromoteActivityToRemoved(PenPresenceState.REMOVED, false))
+        // Live switch seen (Note 20): the switch is the only authority.
+        assertEquals(false, SPenGestureService.shouldPromoteActivityToRemoved(PenPresenceState.INSERTED, true))
+        assertEquals(false, SPenGestureService.shouldPromoteActivityToRemoved(PenPresenceState.UNKNOWN, true))
+        assertEquals(false, SPenGestureService.shouldPromoteActivityToRemoved(PenPresenceState.REMOVED, true))
+    }
+
+    @Test
     fun presenceEventsComeOnlyFromTheSlotSwitch() {
         // Real switch events (all spellings seen in the wild).
         assertEquals(true, SPenGestureService.isPresenceEvent("EV_SW", "SW_001A"))

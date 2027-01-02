@@ -15,7 +15,7 @@
     <string name="settings_autostart_pen_desc">Rad anzeigen, sobald Stifteingabe erkannt wird (Stift entnommen). Nach 5 Sekunden ohne Eingabe gilt der Stift als eingelegt</string>
     <string name="settings_language_en">English</string>
     <string name="settings_language_it">Italiano</string>
-    <string name="settings_language_system">System default</string>
+    <string name="settings_language_system">Systemstandard</string>
     <string name="section_spen_button">S-Pen-Taste — programmierbar</string>
     <string name="hint_tap_row">Tippen Sie auf eine Zeile, um die Aktion zu ändern</string>
     <string name="gesture_click">Einfacher Klick</string>
@@ -214,6 +214,18 @@
     <string name="wheel_style_subtitle">Moderner Bogen oder der klassische SpenCommand-Fächer in der unteren rechten Ecke</string>
     <string name="wheel_style_modern">Modern</string>
     <string name="wheel_style_retro">Klassisch</string>
+    <string name="section_themes">Rad-Designs</string>
+    <string name="themes_subtitle">Air-Command-Designs für das klassische Rad</string>
+    <string name="themes_classic_hint">Designs gelten für das klassische Rad</string>
+    <string name="themes_use_classic">Klassisches Rad verwenden</string>
+    <string name="wheel_theme_default">Klassisch SpenCommand</string>
+    <string name="wheel_theme_title">Rad-Design</string>
+    <string name="wheel_theme_subtitle">Originale Air-Command-Designs</string>
+    <string name="wheel_theme_choose">Design wählen</string>
+    <string name="wheel_theme_search">Designs suchen</string>
+    <string name="wheel_theme_all">Alle</string>
+    <string name="wheel_theme_none">Kein Design ausgewählt</string>
+    <string name="wheel_action_close">Schließen</string>
     <string name="wheel_slot_count_title">Fächer auf dem Rad</string>
     <string name="action_scrapbook">Sammlung</string>
     <string name="action_offscreen_memo">Memo außerhalb des Bildschirms</string>

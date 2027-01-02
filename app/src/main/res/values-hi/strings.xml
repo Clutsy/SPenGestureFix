@@ -15,7 +15,7 @@
     <string name="settings_autostart_pen_desc">पेन इनपुट मिलने पर व्हील दिखाएँ (पेन निकाला गया)। 5 सेकंड तक कोई इनपुट न होने पर पेन डाला हुआ माना जाता है</string>
     <string name="settings_language_en">English</string>
     <string name="settings_language_it">Italiano</string>
-    <string name="settings_language_system">System default</string>
+    <string name="settings_language_system">सिस्टम डिफ़ॉल्ट</string>
     <string name="section_spen_button">S Pen बटन — प्रोग्राम करने योग्य</string>
     <string name="hint_tap_row">क्रिया बदलने के लिए पंक्ति पर टैप करें</string>
     <string name="gesture_click">एकल क्लिक</string>
@@ -214,6 +214,18 @@
     <string name="wheel_style_subtitle">आधुनिक चाप या निचले दाएँ कोने में क्लासिक SpenCommand पंखा</string>
     <string name="wheel_style_modern">आधुनिक</string>
     <string name="wheel_style_retro">क्लासिक</string>
+    <string name="section_themes">व्हील थीम</string>
+    <string name="themes_subtitle">क्लासिक व्हील के लिए Air Command थीम</string>
+    <string name="themes_classic_hint">थीम क्लासिक व्हील पर लागू होती हैं</string>
+    <string name="themes_use_classic">क्लासिक व्हील उपयोग करें</string>
+    <string name="wheel_theme_default">क्लासिक SpenCommand</string>
+    <string name="wheel_theme_title">व्हील थीम</string>
+    <string name="wheel_theme_subtitle">मूल Air Command थीम ग्राफ़िक</string>
+    <string name="wheel_theme_choose">थीम चुनें</string>
+    <string name="wheel_theme_search">थीम खोजें</string>
+    <string name="wheel_theme_all">सभी</string>
+    <string name="wheel_theme_none">कोई थीम चयनित नहीं</string>
+    <string name="wheel_action_close">बंद करें</string>
     <string name="wheel_slot_count_title">व्हील पर स्लॉट</string>
     <string name="action_scrapbook">स्क्रैपबुक</string>
     <string name="action_offscreen_memo">ऑफ-स्क्रीन मेमो</string>

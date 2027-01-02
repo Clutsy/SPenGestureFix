@@ -15,7 +15,7 @@
     <string name="settings_autostart_pen_desc">Toon het rad zodra peninvoer wordt gedetecteerd (pen uitgetrokken). Na 5 seconden zonder invoer geldt de pen als geplaatst</string>
     <string name="settings_language_en">English</string>
     <string name="settings_language_it">Italiano</string>
-    <string name="settings_language_system">System default</string>
+    <string name="settings_language_system">Systeemstandaard</string>
     <string name="section_spen_button">S Pen-knop — programmeerbaar</string>
     <string name="hint_tap_row">Tik op een rij om de actie te wijzigen</string>
     <string name="gesture_click">Enkele klik</string>
@@ -214,6 +214,18 @@
     <string name="wheel_style_subtitle">Moderne boog of de klassieke SpenCommand-waaier rechtsonder</string>
     <string name="wheel_style_modern">Modern</string>
     <string name="wheel_style_retro">Klassiek</string>
+    <string name="section_themes">Wielthema’s</string>
+    <string name="themes_subtitle">Air Command-thema’s voor het klassieke wiel</string>
+    <string name="themes_classic_hint">Thema’s gelden voor het klassieke wiel</string>
+    <string name="themes_use_classic">Klassiek wiel gebruiken</string>
+    <string name="wheel_theme_default">Klassiek SpenCommand</string>
+    <string name="wheel_theme_title">Wielthema</string>
+    <string name="wheel_theme_subtitle">Originele Air Command-thema-afbeeldingen</string>
+    <string name="wheel_theme_choose">Thema kiezen</string>
+    <string name="wheel_theme_search">Thema’s zoeken</string>
+    <string name="wheel_theme_all">Alle</string>
+    <string name="wheel_theme_none">Geen thema gekozen</string>
+    <string name="wheel_action_close">Sluiten</string>
     <string name="wheel_slot_count_title">Vakken op het wiel</string>
     <string name="action_scrapbook">Verzameling</string>
     <string name="action_offscreen_memo">Memo buiten beeld</string>
