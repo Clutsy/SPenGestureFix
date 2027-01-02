@@ -49,7 +49,7 @@ Many phone Wacom drivers are exposed as Linux input devices rather than as relia
 - Tablet Mode owns `sec_e-pen` exclusively. The normal gesture reader is stopped before tablet capture starts and restarted after the Activity exits, so two readers never compete for the same kernel stream.
 - Device discovery uses `/proc/bus/input/devices` when available and falls back to `getevent -lp`; some ROMs deny the proc file even to root.
 - Presence state is asynchronous and orthogonal to the normal digitizer stream. Inserting the pen updates state and the UI; outside Tablet Mode it never stops or gates Wacom input.
-- Because some ROMs never report the presence switch live, presence also follows real pen activity: the first input event marks the pen as extracted, and 5 seconds without any pen input mark it as inserted again. This state machine is driven by real events and never blocks the digitizer pipeline.
+- Because some ROMs never report the presence switch live, presence also follows real pen activity: the first input event marks the pen as extracted, and 5 seconds without any pen input mark it as inserted again. This idle fallback applies only while the switch has never reported; once the switch sends an event it is the only presence source, so a stale idle clock cannot undo a real removal (for example after the digitizer reader was parked with the pen stored). This state machine is driven by real events and never blocks the digitizer pipeline.
 - If the presence switch has no normal sysfs node, the initial slot state can also be read from a driver-specific connection node such as `epen_connection` (`OK`/`NG`).
 - Compose pointer input is local to a screen or to the compact wheel window. The service never intercepts Android `MotionEvent` dispatch.
 - Tablet Mode has an explicit process-local ownership state: the normal side-button analyzer, hover broadcasts, wheel, and shortcut actions are suspended until Tablet Mode exits. A back event cannot leave Tablet Mode; use its explicit Exit control.
@@ -61,6 +61,13 @@ The previous implementation used `pkill -f 'getevent -l'` when the pen was inser
 The current architecture uses `exec getevent` per reader, idempotent process ownership, background parsing, main-thread-only overlay operations, and a continuously available normal digitizer reader. Tablet Mode explicitly pauses that reader before taking ownership of the device.
 
 ## Release notes
+
+### 2.3 — pen-stay-out fix for Galaxy Note 20
+
+- **Extraction is no longer undone by the idle fallback.** On the Galaxy Note 20 (c1s) on LineageOS with the battery-saver park active, the digitizer reader stops while the pen is in the slot, so `lastInputAt` is minutes old when the pen is pulled out. The 5-second idle rule in `presenceWatchdog` then inferred INSERTED a fraction of a second after the real REMOVED event, and the Air Command wheel closed itself right after opening. The idle fallback now runs only while the pen switch has never reported (`PenPresenceState.UNKNOWN`); once the switch has sent an event, it is the only presence source. ROMs whose switch never fires keep the old behavior. Community contribution from KrotoMax (PR #5).
+- **Regression test for the switch-first rule:** `InputPipelineTest.idleFallbackNeverOverridesASwitchThatHasSpoken` covers UNKNOWN with and without an idle clock, REMOVED with a stale clock, and INSERTED.
+- **Android version aligned with the release line:** `versionName` is now `2.3` (`versionCode` 5), matching the `V2.3` tag.
+- **Trade-off:** on a ROM whose switch does fire, a dropped insertion event is no longer covered by the 5-second idle rule; presence stays REMOVED until the next real switch event.
 
 ### 2.2 — Galaxy Note 20 support, automated releases
 
@@ -142,7 +149,7 @@ The current architecture uses `exec getevent` per reader, idempotent process own
 
 ## Hardware compatibility
 
-The hardware tested end to end by the maintainer is the Samsung Galaxy Note 3 SM-N9005 on the connected rooted ROM used by this repository. Since version 2.2, the **Samsung Galaxy Note 20 (c1s) on LineageOS** is also supported: it has no dedicated `w1` device, so the pen-slot switch is read from the digitizer node (`sec_e-pen`) that reports `SW_PEN_INSERTED` (community fix from PR #4). Compatibility with another device is not implied by the presence of an S Pen alone.
+The hardware tested end to end by the maintainer is the Samsung Galaxy Note 3 SM-N9005 on the connected rooted ROM used by this repository. Since version 2.2, the **Samsung Galaxy Note 20 (c1s) on LineageOS** is also supported: it has no dedicated `w1` device, so the pen-slot switch is read from the digitizer node (`sec_e-pen`) that reports `SW_PEN_INSERTED` (community fix from PR #4). Since version 2.3, the idle presence fallback no longer overrides the switch once it has reported, so extraction stays detected after the digitizer reader was parked (community fix from PR #5). Compatibility with another device is not implied by the presence of an S Pen alone.
 
 Potential, unverified targets include Galaxy Note 4/Edge/5/7 devices, Galaxy Note 8/9/10 devices, Galaxy Tab models with a Wacom digitizer, and other rooted Android hardware that exposes a compatible Linux input node with `ABS_X`, `ABS_Y`, pressure, `BTN_TOUCH`, and `BTN_STYLUS`. Each target needs its own device-name, axis-range, switch-polarity, kernel-permission, and orientation validation.
 
@@ -257,7 +264,7 @@ adb shell su -c "getevent -lp"
 adb logcat -s SPenGestureService EPenInputReader SPenDebug
 ```
 
-The expected digitizer capabilities include `BTN_TOUCH`, `BTN_STYLUS`, and `BTN_DIGI`. Presence switch codes and polarity are ROM-specific; the service accepts `001a`, `SW_001A`, and common pen-switch aliases. If the switch never fires, presence falls back to input activity: 5 seconds without pen input counts as inserted, and the next input event counts as extracted.
+The expected digitizer capabilities include `BTN_TOUCH`, `BTN_STYLUS`, and `BTN_DIGI`. Presence switch codes and polarity are ROM-specific; the service accepts `001a`, `SW_001A`, and common pen-switch aliases. If the switch never fires, presence falls back to input activity: 5 seconds without pen input counts as inserted, and the next input event counts as extracted. This fallback applies only while no switch event has ever been seen; once the switch reports, its state is authoritative.
 
 ## Actions
 

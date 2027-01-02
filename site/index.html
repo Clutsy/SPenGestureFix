@@ -58,7 +58,7 @@
     <div class="container hero-grid">
       <div class="hero-copy reveal visible">
         <div class="hero-badges">
-          <span class="pill pill-grad">v2.2</span>
+          <span class="pill pill-grad">v2.3</span>
           <span class="pill">MIT · open source</span>
           <span class="pill">Root required</span>
           <span class="pill">100% local</span>
@@ -254,7 +254,7 @@
       <div class="detail-grid">
         <article class="card detail-card reveal">
           <h4><span class="dot dot-violet"></span>Smart presence detection</h4>
-          <p>Some ROMs never report the live switch, so presence also follows real activity: any pen event marks it extracted, and 5 seconds of silence marks it inserted again. This never gates the digitizer pipeline.</p>
+          <p>Some ROMs never report the live switch, so presence also follows real activity: any pen event marks it extracted, and 5 seconds of silence marks it inserted again. This fallback applies only until the switch reports its first event — after that the switch is the only presence source. It never gates the digitizer pipeline.</p>
         </article>
         <article class="card detail-card reveal">
           <h4><span class="dot dot-cyan"></span>Discovery fallbacks</h4>
@@ -428,6 +428,13 @@ SPGF_WacomGUI.exe</code></pre>
       </header>
 
       <ol class="timeline changelog-list">
+        <li class="tl-step reveal">
+          <div class="tl-marker"><span>2.3</span></div>
+          <div class="tl-body">
+            <h3>Pen-stay-out fix for Galaxy Note 20</h3>
+            <p>Once the pen-slot switch has reported, it is the only presence source: the 5-second idle fallback no longer undoes a real removal after the digitizer reader was parked, so the Air Command wheel stays open when the pen is pulled out. Community fix from PR&nbsp;#5.</p>
+          </div>
+        </li>
         <li class="tl-step reveal">
           <div class="tl-marker"><span>2.2</span></div>
           <div class="tl-body">
@@ -606,6 +613,7 @@ adb install -r app/build/outputs/apk/debug/app-debug.apk</code></pre>
           <p class="device-name">Samsung Galaxy Note 3 <span>SM-N9005</span></p>
           <p>Validated on the connected rooted ROM used by this repository. Everything — presence switch, digitizer axes, Wacom Mode, the wheel — is tuned against this device.</p>
           <p>Since v2.2 the <b>Samsung Galaxy Note 20 (c1s) on LineageOS</b> is also supported: with no dedicated <code>w1</code> device, the pen switch is read from the digitizer node via <code>SW_PEN_INSERTED</code> (community contribution, PR&nbsp;#4).</p>
+          <p>Since v2.3 the idle presence fallback no longer overrides the switch once it has reported, so a pull after the digitizer reader was parked keeps the pen detected as out and the wheel open (community contribution, PR&nbsp;#5).</p>
         </article>
         <article class="card compat-card reveal">
           <h3><span class="badge badge-warn">Potential · unverified</span></h3>
@@ -627,7 +635,7 @@ adb shell su -c "getevent -lp"
 <span class="tok-c"># Watch the app's own logs</span>
 adb logcat -s SPenGestureService EPenInputReader SPenDebug</code></pre>
           </div>
-          <p class="proto-note">Expected capabilities include <code>BTN_TOUCH</code>, <code>BTN_STYLUS</code> and <code>BTN_DIGI</code>. The service accepts switch codes <code>001a</code>, <code>SW_001A</code> and common pen-switch aliases; if the switch never fires, the 5-second activity fallback takes over.</p>
+          <p class="proto-note">Expected capabilities include <code>BTN_TOUCH</code>, <code>BTN_STYLUS</code> and <code>BTN_DIGI</code>. The service accepts switch codes <code>001a</code>, <code>SW_001A</code> and common pen-switch aliases; if the switch never fires, the 5-second activity fallback takes over until the switch reports for the first time.</p>
         </article>
       </div>
     </div>
@@ -744,6 +752,22 @@ python scripts\test_spen_mouse_emulator.py</code></pre>
 
       <h3 class="dl-sub reveal">Release history</h3>
       <div id="release-list" class="release-list reveal" aria-live="polite">
+        <article class="release card">
+          <div class="release-head">
+            <span class="release-tag">V2.3</span>
+            <span class="release-name">Fifth Release</span>
+            <span class="release-date">Jan 2, 2027</span>
+          </div>
+          <p class="release-notes">On Galaxy Note 20 (c1s) the idle fallback no longer overrides the pen switch once it has reported, so the Air Command wheel stays open when the pen is pulled out. Community fix from PR #5.</p>
+          <div class="release-assets">
+            <a class="asset-btn" href="https://github.com/Clutsy/SPenGestureFix/releases/download/V2.3/SPGF.apk" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>SPGF.apk
+            </a>
+            <a class="asset-btn" href="https://github.com/Clutsy/SPenGestureFix/releases/download/V2.3/SPGF_WacomGUI.exe" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>SPGF_WacomGUI.exe
+            </a>
+          </div>
+        </article>
         <article class="release card">
           <div class="release-head">
             <span class="release-tag">V2.2</span>
